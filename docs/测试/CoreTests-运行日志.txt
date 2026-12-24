@@ -1,0 +1,38 @@
+﻿[1/2] 编译 src + tests ...
+[2/2] 运行 CoreTests（临时数据目录）...
+PASS T-01 学生总数 16 (expected=16, actual=16)
+PASS T-02 课程总数 4 (expected=4, actual=4)
+PASS T-03 班级总数 2 (expected=2, actual=2)
+PASS T-04 成绩总数 128 (expected=128, actual=128)
+PASS T-05 及格率 = (总记录-不及格)/总记录
+PASS T-06 平均分在 0..100
+PASS T-07 优秀率在 0..100
+PASS T-08 五段分布人数之和 = 成绩总数 (expected=128, actual=128)
+PASS T-09 PBKDF2 哈希格式带迭代次数与盐
+PASS T-10 正确密码校验通过
+PASS T-11 错误密码校验失败
+PASS T-12 教师登录成功并返回角色 teacher (expected=teacher, actual=teacher)
+PASS T-13 登录首页路径：教师 dashboard
+PASS T-14 错误密码被拒绝
+PASS T-15 角色不匹配被拒绝
+PASS T-16 学生汇总 16 条 (expected=16, actual=16)
+PASS T-17 有成绩的学生排名均 ≥1，同分同名次
+PASS T-18 学生汇总按班级、平均分降序
+PASS T-19 整班录入行数 = 该班人数 8 (expected=8, actual=8)
+PASS T-20 upsert 后该学生分数为 88
+PASS T-21 留空保存后该成绩被删除（不再记录）
+PASS T-22 分数 101 被校验拒绝
+PASS T-23 非数字分数被校验拒绝
+PASS T-24 恢复原始分数成功 (expected=57, actual=57)
+PASS T-25 新增学生后可查到该学号
+PASS T-26 新增学生能按班级查到
+PASS T-27 新增学生自动创建的账号可登录
+PASS T-28 删除学生后学号不存在
+PASS T-29 班级统计返回 2 个班级 (expected=2, actual=2)
+PASS T-30 课程统计返回 4 门课程 (expected=4, actual=4)
+PASS T-31 Top5 排行返回 5 条 (expected=5, actual=5)
+PASS T-32 本班课程均分覆盖 4 门课程 (expected=4, actual=4)
+PASS T-33 班级平均分在 0..100
+RESULT pass=33 fail=0 total=33
+[stderr] 12月 24, 2026 9:16:06 上午 com.classscore.util.Database seedIfNeeded 信息: 已写入演示班级、学生、课程与成绩数据 12月 24, 2026 9:16:06 上午 com.classscore.util.Database initialize 信息: 班级成绩数据库已就绪：D:\javaproject\ClassScoreManager\tests\.tmp\data
+ALL TESTS PASSED

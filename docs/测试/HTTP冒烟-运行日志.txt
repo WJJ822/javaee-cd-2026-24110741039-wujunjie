@@ -1,0 +1,28 @@
+﻿PASS H-01 GET / 返回 200（欢迎页 / 登录页）
+PASS H-02 GET /login 返回 200 并包含登录表单
+PASS H-03 未登录访问 /teacher/dashboard -> 302 到 /login?expired=1
+PASS H-04 未登录访问导出接口 -> 302 登录页
+PASS H-05 教师登录成功跳转 /teacher/dashboard
+PASS H-06 教师数据总览含关键指标文本
+PASS H-07-students 教师页面 /teacher/students 返回 200
+PASS H-07-stats 教师页面 /teacher/stats 返回 200
+PASS H-07-query 教师页面 /teacher/query 返回 200
+PASS H-07-student 教师页面 /teacher/student?id=1 返回 200
+PASS H-08 成绩录入页（筛选后）返回 200
+PASS H-09 成绩录入页含导出 CSV 链接与 8 名学生
+PASS H-10 教师导出 CSV 返回 200 且 content-type 为 text/csv
+PASS H-11 CSV 带 UTF-8 BOM (EF BB BF)
+PASS H-12 CSV 表头正确且共 9 行（1 表头 + 8 学生）
+PASS H-13 CSV 第一行数据含 MATH101 / 高等数学 / 期中考试
+PASS H-14 非法 courseId 导出 -> 400 且提示 导出参数不正确
+PASS H-15 学生登录成功跳转 /student/home
+PASS H-16 学生首页含我的成绩 / 成绩单 / 学习分析
+PASS H-17 学生首页显示本人姓名（张梓涵）
+PASS H-18 学生首页不出现他人学号（20240102）
+PASS H-19 学生访问 /teacher/dashboard -> 403
+PASS H-20 学生访问 CSV 导出接口 -> 403
+PASS H-21 教师访问 /student/home -> 403
+PASS H-22 错误密码登录失败并显示错误提示
+PASS H-23 角色不匹配被拒绝并提示切换入口
+
+HTTP SMOKE RESULT pass=26 fail=0 total=26
