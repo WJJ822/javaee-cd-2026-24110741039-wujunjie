@@ -24,5 +24,9 @@ PASS H-20 学生访问 CSV 导出接口 -> 403
 PASS H-21 教师访问 /student/home -> 403
 PASS H-22 错误密码登录失败并显示错误提示
 PASS H-23 角色不匹配被拒绝并提示切换入口
+PASS H-24 未登录访问 H2 控制台 -> 302
+PASS H-25 学生访问 H2 控制台 -> 403
+PASS H-26 教师访问 H2 控制台 -> 200（H2 Console）
+PASS H-27 H2 控制台登录页可打开（含 JDBC URL 表单）
 
-HTTP SMOKE RESULT pass=26 fail=0 total=26
+HTTP SMOKE RESULT pass=30 fail=0 total=30
