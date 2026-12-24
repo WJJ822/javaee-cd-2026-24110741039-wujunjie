@@ -7,3 +7,13 @@ docs/chrome-profile2/
 *.tmp
 .idea/workspace.xml
 .idea/shelf/
+
+# 本机测试产物（可由 tests/run_tests.ps1 重新生成）
+tests/.build/
+tests/.tmp/
+db/init_db/
+
+# 编辑器/系统临时文件
+.vscode/
+.DS_Store
+Thumbs.db

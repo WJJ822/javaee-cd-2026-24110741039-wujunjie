@@ -9,6 +9,38 @@
 
 ![登录页](docs/screenshots/01-login.png)
 
+---
+
+## 课程设计考核材料导航（按《设计方案》《考核大纲》《考核内容及评分要点》补齐）
+
+> **选题信息**：题目编号【待填】｜学号【待填】｜姓名【待填】  
+> **GitHub 仓库**：https://github.com/WJJ822/ScoreClassManager
+
+| 材料 | 文档 |
+|---|---|
+| 需求规格说明书（边界、角色、用例图/用例描述、FR/NFR/BR、验收标准、追踪矩阵） | [docs/需求/需求规格说明书.md](docs/需求/需求规格说明书.md) |
+| 架构设计说明书（分层图、模块职责、关键流程、扩展性、非功能） | [docs/设计/架构设计说明书.md](docs/设计/架构设计说明书.md) |
+| 数据库设计说明书（E-R 图、5 张表字典、约束索引、事务） | [docs/设计/数据库设计说明书.md](docs/设计/数据库设计说明书.md) |
+| 接口清单（13 个 HTTP 接口、参数、返回、错误码） | [docs/设计/接口清单.md](docs/设计/接口清单.md) |
+| 架构决策记录 ADR（9 篇，含备选方案与代价） | [docs/设计/ADR.md](docs/设计/ADR.md) |
+| 测试用例集 / 测试报告 / 缺陷登记与回归记录 | [测试用例集](docs/测试/测试用例集.md) · [测试报告](docs/测试/测试报告.md) · [缺陷登记](docs/测试/缺陷登记与回归记录.md) |
+| 建库脚本与演示数据（H2 一键） | [db/schema.sql](db/schema.sql) · [db/seed_demo.sql](db/seed_demo.sql) · [db/README.md](db/README.md) |
+| AI 协作记录 | [AI_LOG.md](AI_LOG.md) |
+| 部署说明 | [docs/部署说明.md](docs/部署说明.md) |
+| 工程总结报告 / 自评对照表 / 答辩答问 / 演示脚本 / 资料清单 | [docs/考核/](docs/考核/) |
+| 答辩 PPT | `docs/考核/答辩PPT.pptx`（桌面另有副本） |
+| 项目说明书（25 页） | `docs/ClassScoreManager 项目说明书.docx` / `.pdf` |
+
+**AI 工具使用声明**：本项目使用 DeepSeek Harness（DeepSeek V4.1）AI 编程助手辅助代码阅读/修改、测试脚本与文档编写；所有内容经本人审阅并在本机运行验证后采纳。逐条记录与未采纳建议见 [AI_LOG.md](AI_LOG.md)（含早期缺失的如实说明）。
+
+**数据库初始化说明**：无需手工建库——启动时 `Database.initialize()` 自动建表并 seed；重置＝停止 Tomcat → 删除 `data/` → 重启。想看纯 SQL：`pwsh -File .\db\run_init.ps1` 生成独立演示库（详见 [db/README.md](db/README.md)）。
+
+**测试**：`pwsh -File .\tests\run_tests.ps1`（33 条核心断言）、`pwsh -File .\tests\http_smoke.ps1`（26 条 HTTP 冒烟，需已启动 Tomcat）。本次两次结果：**33/33、26/26 全部 PASS**，原始日志在 `docs/测试/`。
+
+**本次（2026-12-24）代码优化**：① 新增教师端 CSV 导出 `/teacher/scores/export`（`ScoreExportServlet` + 录入页“导出 CSV”）；② 新增 `StudentService`，5 个 Servlet 不再直接访问 DAO（消除跨层调用）。
+
+---
+
 ## 一、功能清单
 
 | 模块 | 功能 |
@@ -20,6 +52,7 @@
 | 统计分析 | 平均分、及格率、优秀率、分数段分布、课程对比、班级对比、Top 8 排行、教学建议 |
 | 成绩查询 | 教师按姓名/学号/班级查询，查看单个学生完整成绩单与班级均分对比 |
 | 学生端 | 本人平均分、及格率、班级排名、每门课成绩卡、与班级均分对比、学习建议 |
+| 扩展：CSV 导出 | 教师按 班级+课程+考试 导出整班成绩 CSV（UTF-8 BOM，Excel 直接打开；学生访问 403） |
 | 视觉交互 | 登录页极光/轨道动画、数字滚动、卡片入场、柱状图生长、Toast、模态框、跨页面平滑过渡、响应式布局 |
 
 ## 二、技术栈与环境

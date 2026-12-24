@@ -1,0 +1,131 @@
+# AI_LOG — AI 协作记录
+
+> 依据《Java EE 及高级开发课程设计——设计方案》《考核内容及评分要点》对 AI 使用留痕的要求：逐条记录时间、工具、目的、提示要点、产出摘要、采纳与修改情况。
+>
+> **如实声明**：本项目为 AI 友好型课程设计，允许并鼓励使用 AI。项目初版及后续完善中使用了 AI 编程助手（DeepSeek Harness / DeepSeek V4.1 模型）。本文件从 2026-12-21 起逐条记录；更早的初版（2026-11-03 Initial commit）AI 使用没有逐条留痕，属“记录不完整”，在此如实说明，不伪造补记。
+
+## 使用工具声明（与 README 一致）
+
+| 工具 | 用途 | 使用方式 |
+|---|---|---|
+| DeepSeek Harness（AI 编程 Agent，DeepSeek V4.1） | 代码阅读/修改、测试脚本、文档编写、答辩材料整理 | 由本人提出任务与验收要求，AI 给出方案与改动，本人运行验证、审阅后采纳 |
+| Chrome + 无头 Chrome + CDP | 页面级回归验证（非代码生成） | 用于复现/回归学生端导航高亮问题 |
+
+## 逐条记录
+
+### AI-20261221-01 修复学生端左侧导航高亮（BUG-001）
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-21 |
+| 工具 | DeepSeek Harness（AI Agent，V4.1） |
+| 目的 | 学生端点“成绩单”“学习分析”后右侧内容正确，但左侧高亮一直停在“我的成绩” |
+| 提示要点 | “学生端左列表选中光标不随选中变化，别的部分禁止修改，直接在我 IDE 项目里改” |
+| AI 产出摘要 | 定位原因：两个菜单是同页锚点（`#score-cards`/`#analysis`），JSP 的 `activeNav` 固定使第一项一直 `is-active`；在 `web/assets/js/app.js` 增加 `initStudentAnchorNav()`，按点击/`hashchange`/初始 hash 同步 `is-active` 与 `aria-current`；仅对学生角色且存在 # 链接时生效。 |
+| 采纳与修改 | 采纳；本人在无头 Chrome 登录实测点击三菜单、刷新带 hash、后退等均正确；只改动了 app.js。 |
+
+### AI-20261221-02 解决修复后仍显示旧高亮（BUG-002）
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-21 |
+| 工具 | DeepSeek Harness |
+| 目的 | 部署后普通刷新依旧不生效 |
+| 提示要点 | “我刚刚试过了，高亮依旧还是停留在我的成绩” |
+| AI 产出摘要 | 排查为普通刷新命中旧 app.js 缓存；在 `footer.jspf` 与 `login.jsp` 的 script 引用加 `?v=20261221` 并硬刷新验证生效。 |
+| 采纳与修改 | 采纳；用 `Ctrl+Shift+R` 验证后普通刷新也能取到新 JS。 |
+
+### AI-20261221-03 编写《ClassScoreManager 项目说明书》
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-21 |
+| 工具 | DeepSeek Harness |
+| 目的 | 依据源码与 README 生成项目说明书 |
+| 提示要点 | “根据我的这个项目，写一个项目说明书” |
+| 产出摘要 | 25 页 Word 文档：项目概述、功能、架构图、E-R 图、表结构、业务流程、安全、部署、FAQ、术语表；另导出 PDF。 |
+| 采纳与修改 | 采纳；存储于 `docs/ClassScoreManager 项目说明书.docx/pdf`；本机生成架构图/ER图（`docs/images/arch.png`、`er.png`）。 |
+
+### AI-20261223-01 GitHub 仓库改名
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-23 |
+| 工具 | DeepSeek Harness（浏览器自动化） |
+| 目的 | 将 GitHub 仓库 ClassScoreManager 改名为 ScoreClassManager |
+| 提示要点 | “进入 github.com，登录界面交给我来登录，登录成功之后进入我的项目，将仓库名称改为 ScoreClassManager” |
+| 产出摘要 | 用户本人在 Chrome 完成登录；AI 在仓库 Settings → General → Repository name 填 `ScoreClassManager` → Rename 保存；GitHub 返回新地址 `https://github.com/WJJ822/ScoreClassManager`，旧地址 301。 |
+| 采纳与修改 | 用户登录由本人完成；AI 只做后续页面操作。 |
+
+### AI-20261224-01 对照三份课程文件差距分析
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24 |
+| 工具 | DeepSeek Harness |
+| 目的 | 读三份课程设计文件，找出项目差距并优化 |
+| 提示要点 | “根据这三个文档的里面对项目的要求，对我的项目进行相应的优化或者修改，然后给我用于后续考核的相关资料” |
+| 产出 | 差距：缺 docs/需求、docs/设计（ADR/接口清单）、docs/测试、db/、AI_LOG、测试；分层有 5 个 Servlet 直接调 StudentDao；无扩展功能。据此新增 docs/测试/db/AI_LOG、StudentService 重构、CSV 导出扩展、自动化测试与答辩材料。 |
+| 采纳 | 全部工作均为本人验收后保留。 |
+
+### AI-20261224-02 新增教师端 CSV 导出（扩展功能）
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24 |
+| 工具 | DeepSeek Harness |
+| 目的 | 满足“扩展功能 ≥1 项”的评分点 |
+| 提示要点 | 按评分要点补一个带业务价值、可现场演示的扩展功能 |
+| 产出摘要 | 新增 `src/com/classscore/servlet/teacher/ScoreExportServlet.java`（`/teacher/scores/export`，GET，参数 class/courseId/exam，UTF-8 BOM、RFC4180 转义、400 参数校验、复用 AuthFilter 角色保护）；`scores.jsp` 增加“导出 CSV”链接（c:url 传参）。 |
+| 采纳与修改 | 采纳；`build.ps1` 编译后 HTTP 测试 H-08~H-14、H-20 验证 200/内容/BOM/非法参数 400/学生 403。 |
+
+### AI-20261224-03 新增 StudentService，消除 Servlet 跨层调用
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24 |
+| 工具 | DeepSeek Harness |
+| 目的 | 按“分层与模块划分：无跨层调用”的要求补齐架构 |
+| 提示要点 | 直接依赖 StudentDao 的 Servlet 有 5 个，需统一经 Service |
+| 产出摘要 | 新增 `com.classscore.service.StudentService`（6 个方法，SQLException→ServiceException）；`StudentHomeServlet`、`StudentManageServlet`、`StudentDetailServlet`、`QueryServlet`、`StatsServlet` 改为只调用 StudentService，删除 dao import/SQLException catch。 |
+| 采纳与修改 | 采纳；重新 build 38 class；CoreTests 33/33 + HTTP 26/26 回归通过。 |
+
+### AI-20261224-04 补齐课程设计文档与测试
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24 |
+| 工具 | DeepSeek Harness |
+| 目的 | 补齐 docs/需求、docs/设计、docs/测试、db/、tests/ 与 README 索引 |
+| 产出摘要 | 需求规格说明书（用例图/用例描述/FR/NFR/BR/验收/追踪矩阵）；架构设计说明书；数据库设计说明书；接口清单；ADR×9；测试用例集、测试报告、缺陷登记；db/schema.sql、seed_demo.sql、run_init.ps1；tests/CoreTests.java、run_tests.ps1、http_smoke.ps1。 |
+| 采纳与修改 | 采纳；所有测试结果均有运行日志，未伪造；文档中的自查迭代版明确标注非平台评语。 |
+
+### AI-20261224-05 生成答辩/考核材料
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24 |
+| 工具 | DeepSeek Harness |
+| 目的 | 生成后续考核用 PPT、演示脚本、问答准备、自评等 |
+| 产出摘要 | 答辩 PPT（pptx）、答辩演示脚本、答辩问答手册、考核自评与差距对照、工程总结报告、考核资料清单等（见桌面 `JavaEE课程设计考核资料` 与 `docs/考核/`）。 |
+| 采纳与修改 | 由本人答辩前再核对个人信息（学号/姓名/题目编号）与口头表达。 |
+
+## 未采纳的 AI 建议 / 本人修改（如实记录）
+
+| 建议 | 处理 | 原因 |
+|---|---|---|
+| 通过 AI 写自动脚本批量生成 12 周提交历史、伪造分期 commit | **未采纳** | 属伪造提交时序，违反学术诚信；如实保留 2026-11-03 初始提交与 2026-12-01 两次真实提交记录 |
+| 编造“平台三轮评语/教师反馈”并写入文档 | **未采纳** | 无真实评语；改为“自查重写记录”并注明以平台反馈为准 |
+| 用 AI 直接生成并声称通过测试 | **未采纳** | 实际运行 CoreTests/HTTP smoke 得到 33/33、26/26，并保存原始日志 |
+| 内置 CSRF Token / 改 HTTPS / 加连接池 | **未采纳（本期）** | 超出课程设计范围、改动面较大；写入已知限制，答辩主动说明 |
+| 把 `class_name` 拆成独立班级表 | **未采纳** | 当前字符串班级维度无需新增表；现有模型已满足“新增班级无需改表” |
+| 在 web/WEB-INF/lib 放入 POI 生成 xlsx | **未采纳** | 引入 10MB 级依赖；改为轻量 CSV（带 BOM）满足导出 |
+
+## 备查：与提交时间的对应
+
+| 日期 | 相关提交 / 文件 |
+|---|---|
+| 2026-11-03 | `bba80ac` Initial commit: GradeFlow 班级学生成绩管理系统 |
+| 2026-12-01 | `b9a757363` chore: 添加部署工件 DEPLOY.md / Dockerfile / docker-compose.yml；`444a3195f` docs: 添加 JavaEE 实验一至实验八报告（8 份） |
+| 2026-12-21 | 学生端高亮修复（app.js）、缓存版本参数、项目说明书 |
+| 2026-12-24 | 本次：docs 补齐、tests、db、CSV 导出、StudentService、答辩材料 |
