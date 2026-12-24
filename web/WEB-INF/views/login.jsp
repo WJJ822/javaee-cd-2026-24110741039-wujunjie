@@ -164,6 +164,6 @@
 </div>
 
 <div class="toast-stack" id="toastStack" aria-live="polite"></div>
-<script src="${ctx}/assets/js/app.js"></script>
+<script src="${ctx}/assets/js/app.js?v=20261221"></script>
 </body>
 </html>

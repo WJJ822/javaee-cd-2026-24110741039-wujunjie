@@ -110,6 +110,44 @@
         });
     }
 
+    /* ------------------------------ 学生端锚点导航高亮 ------------------------------ */
+    function initStudentAnchorNav() {
+        if (document.body.dataset.role !== 'student') return;
+        const navLinks = $$('.sidebar .nav-link');
+        const anchorLinks = navLinks.filter((link) => {
+            const href = link.getAttribute('href') || '';
+            return href.indexOf('#') !== -1;
+        });
+        if (!anchorLinks.length) return;
+
+        const linksByHash = {};
+        anchorLinks.forEach((link) => {
+            const href = link.getAttribute('href');
+            linksByHash[href.slice(href.indexOf('#'))] = link;
+        });
+
+        function setActive(active) {
+            navLinks.forEach((link) => {
+                const on = link === active;
+                link.classList.toggle('is-active', on);
+                if (on) link.setAttribute('aria-current', 'page');
+                else link.removeAttribute('aria-current');
+            });
+        }
+
+        function syncWithHash() {
+            const active = linksByHash[window.location.hash]
+                || navLinks.find((link) => (link.getAttribute('href') || '').indexOf('#') === -1);
+            if (active) setActive(active);
+        }
+
+        anchorLinks.forEach((link) => {
+            link.addEventListener('click', () => setActive(link));
+        });
+        window.addEventListener('hashchange', syncWithHash);
+        syncWithHash();
+    }
+
     /* ------------------------------ 页面过渡 ------------------------------ */
     function initPageTransitions() {
         const overlay = $('#pageTransition');
@@ -428,6 +466,7 @@
         initCounters();
         initReveal();
         initSidebar();
+        initStudentAnchorNav();
         initPageTransitions();
         initToasts();
         initSubmitStates();
