@@ -60,6 +60,14 @@
         <button class="btn btn-soft" type="submit">
             <svg class="icon"><use href="#i-filter"/></svg> 切换录入表
         </button>
+        <c:url var="exportUrl" value="/teacher/scores/export">
+            <c:param name="class" value="${selectedClass}"/>
+            <c:param name="courseId" value="${selectedCourseId}"/>
+            <c:param name="exam" value="${selectedExam}"/>
+        </c:url>
+        <a class="btn btn-ghost" href="${exportUrl}" title="导出当前班级、课程、考试的整班成绩为 CSV">
+            <svg class="icon"><use href="#i-arrow"/></svg> 导出 CSV
+        </a>
         <span class="legend" style="margin-left:auto">
             <span class="lg-fail"><i></i>不及格</span>
             <span class="lg-pass"><i></i>及格</span>
