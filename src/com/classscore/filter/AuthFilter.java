@@ -13,6 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
+import java.net.InetAddress;
 
 /**
  * 登录与角色权限过滤器。
@@ -53,6 +54,14 @@ public class AuthFilter implements Filter {
             return;
         }
 
+        // H2 Web Console：只允许本机 + 已登录教师（开发/验收用）
+        if (path.startsWith("/h2-console")) {
+            if (!user.isTeacher() || !isLoopback(req.getRemoteAddr())) {
+                deny(req, resp, "H2 控制台仅限本机教师账号使用");
+                return;
+            }
+        }
+
         if (path.startsWith("/teacher/") && !user.isTeacher()) {
             deny(req, resp, "教师页面仅对教师账号开放");
             return;
@@ -74,6 +83,14 @@ public class AuthFilter implements Filter {
                 || "/favicon.ico".equals(path)
                 || path.startsWith("/assets/")
                 || path.startsWith("/error");
+    }
+
+    private boolean isLoopback(String remoteAddr) {
+        try {
+            return InetAddress.getByName(remoteAddr).isLoopbackAddress();
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private void deny(HttpServletRequest request, HttpServletResponse response, String message)

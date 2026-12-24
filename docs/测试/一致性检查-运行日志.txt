@@ -1,0 +1,16 @@
+﻿PASS 源码 @WebServlet 路径数为 10 | 实际 10：/login, /logout, /student/home, /teacher/dashboard, /teacher/query, /teacher/scores, /teacher/scores/export, /teacher/stats, /teacher/student, /teacher/students
+PASS 源码的 方法+路径 组合在接口清单中全部有记录
+PASS 接口清单中的 方法+路径 组合在源码中全部存在
+PASS 接口清单的 方法+路径 组合数为 14 | 实际 14
+PASS 接口清单提到了全部 Servlet 类名
+PASS Servlet 层没有 import/引用 com.classscore.dao.*（分层违规为 0） | 0 个文件
+PASS Service 层没有反向 import Servlet
+PASS README 已无“待填”占位
+PASS README 已填学号 24110741039 / 姓名 吴俊杰
+PASS README 仓库 URL 已指向新仓库
+PASS README 不再把旧仓库 URL 当作当前仓库
+PASS README 快速开始包含 H2 控制台入口说明
+PASS Java 源文件数为 38 | 实际 38
+PASS 架构设计说明书包含 38 个 .java 的全量类清单
+
+CONSISTENCY RESULT pass=14 fail=0 total=14

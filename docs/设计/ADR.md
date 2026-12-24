@@ -166,6 +166,6 @@
 
 **决策**：新增 `com.classscore.service.StudentService`，封装 `listByClass / findById / listClasses / existsByNo / insert / delete`，把 `SQLException` 转 `ServiceException`；5 个 Servlet 改为只依赖 `StudentService` / 其他 Service。
 
-**后果**：Service 层多了一个类；但控制层→业务层→持久层依赖变为单向。`StudentService` 的 6 个方法与 DAO 一一对应，没有改变业务行为（Core 33 条、HTTP 26 条回归全部通过）。
+**后果**：Service 层多了一个类；但控制层→业务层→持久层依赖变为单向。`StudentService` 的 6 个方法与 DAO 一一对应，没有改变业务行为（Core 33 条、HTTP 30 条回归全部通过）。
 
 **验收**：`grep 'com.classscore.dao' web servlet 目录` 无结果；见测试报告。

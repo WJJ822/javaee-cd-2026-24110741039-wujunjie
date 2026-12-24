@@ -26,4 +26,18 @@
         <error-code>500</error-code>
         <location>/WEB-INF/views/error.jsp</location>
     </error-page>
+
+    <!-- H2 Web 控制台（仅本机 + 已登录教师；AuthFilter 额外校验，见 README 快速开始） -->
+    <servlet>
+        <servlet-name>H2Console</servlet-name>
+        <servlet-class>org.h2.server.web.WebServlet</servlet-class>
+        <init-param>
+            <param-name>webAllowOthers</param-name>
+            <param-value>false</param-value>
+        </init-param>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>H2Console</servlet-name>
+        <url-pattern>/h2-console/*</url-pattern>
+    </servlet-mapping>
 </web-app>
