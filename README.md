@@ -13,15 +13,15 @@
 
 ## 课程设计考核材料导航（按《设计方案》《考核大纲》《考核内容及评分要点》补齐）
 
-> **选题信息**：题目编号【待填】｜学号【待填】｜姓名【待填】  
-> **GitHub 仓库**：https://github.com/WJJ822/ScoreClassManager
+> **选题信息**：题目编号：自选题目（未单独编号）｜学号：24110741039｜姓名：吴俊杰｜班级：24软件工程1班  
+> **GitHub 仓库**：https://github.com/WJJ822/javaee-cd-2026-24110741039-wujunjie
 
 | 材料 | 文档 |
 |---|---|
 | 需求规格说明书（边界、角色、用例图/用例描述、FR/NFR/BR、验收标准、追踪矩阵） | [docs/需求/需求规格说明书.md](docs/需求/需求规格说明书.md) |
 | 架构设计说明书（分层图、模块职责、关键流程、扩展性、非功能） | [docs/设计/架构设计说明书.md](docs/设计/架构设计说明书.md) |
 | 数据库设计说明书（E-R 图、5 张表字典、约束索引、事务） | [docs/设计/数据库设计说明书.md](docs/设计/数据库设计说明书.md) |
-| 接口清单（13 个 HTTP 接口、参数、返回、错误码） | [docs/设计/接口清单.md](docs/设计/接口清单.md) |
+| 接口清单（14 个“方法+路径”接口 / 10 个 Servlet 路径，含参数、返回、错误码、同步核对） | [docs/设计/接口清单.md](docs/设计/接口清单.md) |
 | 架构决策记录 ADR（9 篇，含备选方案与代价） | [docs/设计/ADR.md](docs/设计/ADR.md) |
 | 测试用例集 / 测试报告 / 缺陷登记与回归记录 | [测试用例集](docs/测试/测试用例集.md) · [测试报告](docs/测试/测试报告.md) · [缺陷登记](docs/测试/缺陷登记与回归记录.md) |
 | 建库脚本与演示数据（H2 一键） | [db/schema.sql](db/schema.sql) · [db/seed_demo.sql](db/seed_demo.sql) · [db/README.md](db/README.md) |
@@ -35,25 +35,42 @@
 
 **数据库初始化说明**：无需手工建库——启动时 `Database.initialize()` 自动建表并 seed；重置＝停止 Tomcat → 删除 `data/` → 重启。想看纯 SQL：`pwsh -File .\db\run_init.ps1` 生成独立演示库（详见 [db/README.md](db/README.md)）。
 
-**测试**：`pwsh -File .\tests\run_tests.ps1`（33 条核心断言）、`pwsh -File .\tests\http_smoke.ps1`（26 条 HTTP 冒烟，需已启动 Tomcat）。本次两次结果：**33/33、26/26 全部 PASS**，原始日志在 `docs/测试/`。
+**测试**：`pwsh -File .\tests\run_tests.ps1`（33 条核心断言）、`pwsh -File .\tests\http_smoke.ps1`（30 条 HTTP 冒烟，含 H2 控制台权限 4 条，需已启动 Tomcat）。本次结果：**Core 33/33、HTTP 30/30 全部 PASS**，另有 `tests/consistency_check.py`（14 条接口/分层一致性静态检查）与 `tests/run_db_consistency.ps1`（14 条 DB 一致性 SQL，对照页面数字：16 学生 / 128 成绩 / 均分 75.578125）。原始日志在 `docs/测试/`。
 
 **本次（2026-12-24）代码优化**：① 新增教师端 CSV 导出 `/teacher/scores/export`（`ScoreExportServlet` + 录入页“导出 CSV”）；② 新增 `StudentService`，5 个 Servlet 不再直接访问 DAO（消除跨层调用）。
 
 ---
 
+## 快速开始（Quick Start）
+
+1. **启动**：项目根目录执行 `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`（或 IDEA 运行 Tomcat 配置，8081）→ 打开 <http://localhost:8080/classscore/>。
+2. **登录**：教师 `teacher / 123456`；学生 `20240101 / 123456`（其余学生用学号，密码相同）。
+3. **H2 Web 控制台（开发/验收用，仅本机教师）**：
+   - 先用教师账号登录应用，再访问 <http://localhost:8080/classscore/h2-console/>。
+   - Driver 保持 `org.h2.Driver`；JDBC URL 填
+     `jdbc:h2:file:D:/javaproject/ClassScoreManager/data/classscore;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE`；
+     User Name 填 `sa`，Password 留空，点 Connect。
+   - 权限：未登录 → 302 回登录页；学生 → 403；非本机来源 → 403（`AuthFilter` 校验）。生产环境请删除 `web.xml` 中的 H2Console 映射。
+   - 命令行替代（先停 Tomcat 释放文件锁）：`java -cp web\WEB-INF\lib\h2-2.2.224.jar org.h2.tools.Shell -url "<上述 JDBC URL>" -user sa`。
+
 ## 一、功能清单
 
-| 模块 | 功能 |
-| --- | --- |
-| 登录鉴权 | 教师 / 学生双入口，PBKDF2 加盐密码，Session 登录，角色越权拦截 |
-| 教师总览 | 学生数、平均分、及格率、优秀率、成绩分布、班级对比、课程表现、排行榜、最近录入 |
-| 成绩录入 | 按班级 + 课程 + 考试整班批量录入；实时计算本次均分、及格/待提升人数；留空保存即删除该条成绩 |
-| 学生管理 | 学生名册、姓名/学号搜索、按班级筛选、新增学生（自动创建登录账号）、删除学生 |
-| 统计分析 | 平均分、及格率、优秀率、分数段分布、课程对比、班级对比、Top 8 排行、教学建议 |
-| 成绩查询 | 教师按姓名/学号/班级查询，查看单个学生完整成绩单与班级均分对比 |
-| 学生端 | 本人平均分、及格率、班级排名、每门课成绩卡、与班级均分对比、学习建议 |
-| 扩展：CSV 导出 | 教师按 班级+课程+考试 导出整班成绩 CSV（UTF-8 BOM，Excel 直接打开；学生访问 403） |
-| 视觉交互 | 登录页极光/轨道动画、数字滚动、卡片入场、柱状图生长、Toast、模态框、跨页面平滑过渡、响应式布局 |
+> 与 `docs/需求/需求规格说明书.md` §3.1 一一对应：**教师端 6 项（T-1~T-6）+ 学生端 3 项（S-1~S-3）**，另有公共/扩展/体验项。
+
+| 编号 | 模块 | 功能 |
+| --- | --- | --- |
+| T-1 | 教师总览 | 学生数、平均分、及格率、优秀率、成绩分布、班级对比、课程表现、排行榜、最近录入 |
+| T-2 | 成绩录入 | 按班级 + 课程 + 考试整班批量录入；实时计算本次均分、及格/待提升人数；留空保存即删除该条成绩 |
+| T-3 | 学生管理 | 学生名册、姓名/学号搜索、按班级筛选、新增学生（自动创建登录账号）、删除学生 |
+| T-4 | 统计分析 | 平均分、及格率、优秀率、分数段分布、课程对比、班级对比、Top 8 排行、教学建议 |
+| T-5 | 成绩查询 | 教师按姓名/学号/班级查询成绩记录 |
+| T-6 | 学生成绩详情 | 单个学生的完整成绩单（每门课、每次考试）与班级均分对比 |
+| S-1 | 学生端 · 我的成绩 | 本人平均分、及格率、优秀率、班级排名 |
+| S-2 | 学生端 · 成绩单 | 每门课成绩卡、等级、与班级均分对比 |
+| S-3 | 学生端 · 学习分析 | 个人与班级对比、学习建议 |
+| X-1 | 扩展：CSV 导出 | 教师按 班级+课程+考试 导出整班成绩 CSV（UTF-8 BOM，Excel 直接打开；学生访问 403） |
+| P-1 | 登录鉴权 | 教师 / 学生双入口，PBKDF2 加盐密码，Session 登录，角色越权拦截 |
+| P-2 | 视觉交互 | 登录页极光/轨道动画、数字滚动、卡片入场、柱状图生长、Toast、模态框、跨页面平滑过渡、响应式布局 |
 
 ## 二、技术栈与环境
 
