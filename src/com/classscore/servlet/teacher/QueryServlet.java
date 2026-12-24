@@ -1,8 +1,8 @@
 package com.classscore.servlet.teacher;
 
-import com.classscore.dao.StudentDao;
 import com.classscore.model.StudentSummary;
 import com.classscore.service.ServiceException;
+import com.classscore.service.StudentService;
 import com.classscore.service.StatsService;
 import com.classscore.servlet.BaseServlet;
 import com.classscore.util.WebUtil;
@@ -12,7 +12,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.List;
 
 /**
@@ -24,7 +23,7 @@ public class QueryServlet extends BaseServlet {
     private static final long serialVersionUID = 1L;
 
     private final StatsService statsService = new StatsService();
-    private final StudentDao studentDao = new StudentDao();
+    private final StudentService studentService = new StudentService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -46,14 +45,14 @@ public class QueryServlet extends BaseServlet {
             }
             request.setAttribute("keyword", keyword);
             request.setAttribute("selectedClass", className == null ? "all" : className);
-            request.setAttribute("classes", studentDao.listClasses());
+            request.setAttribute("classes", studentService.listClasses());
             request.setAttribute("summaries", summaries);
             request.setAttribute("resultCount", summaries.size());
             request.setAttribute("resultAverage", summaries.isEmpty() ? 0 : total / summaries.size());
             request.setAttribute("resultPassCount", pass);
             request.setAttribute("pageTitle", "成绩查询");
             request.getRequestDispatcher("/WEB-INF/views/teacher/query.jsp").forward(request, response);
-        } catch (ServiceException | SQLException ex) {
+        } catch (ServiceException ex) {
             forwardError(request, response, 500, "成绩查询失败", ex.getMessage());
         }
     }

@@ -1,10 +1,10 @@
 package com.classscore.servlet.teacher;
 
-import com.classscore.dao.StudentDao;
 import com.classscore.model.Student;
 import com.classscore.model.StudentSummary;
 import com.classscore.service.ServiceException;
 import com.classscore.service.ScoreService;
+import com.classscore.service.StudentService;
 import com.classscore.service.StatsService;
 import com.classscore.servlet.BaseServlet;
 import com.classscore.util.WebUtil;
@@ -14,7 +14,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.Map;
 
 /**
@@ -25,7 +24,7 @@ public class StudentDetailServlet extends BaseServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private final StudentDao studentDao = new StudentDao();
+    private final StudentService studentService = new StudentService();
     private final StatsService statsService = new StatsService();
     private final ScoreService scoreService = new ScoreService();
 
@@ -38,7 +37,7 @@ public class StudentDetailServlet extends BaseServlet {
             return;
         }
         try {
-            Student student = studentDao.findById(id);
+            Student student = studentService.findById(id);
             if (student == null) {
                 forwardError(request, response, 404, "学生不存在", "该学生可能已被删除");
                 return;
@@ -50,10 +49,10 @@ public class StudentDetailServlet extends BaseServlet {
             request.setAttribute("scores", scoreService.listStudentScores(id));
             request.setAttribute("classAverages", classAverages);
             request.setAttribute("classAverage", statsService.classAverage(student.getClassName()));
-            request.setAttribute("classSize", studentDao.listByClass(student.getClassName()).size());
+            request.setAttribute("classSize", studentService.listByClass(student.getClassName()).size());
             request.setAttribute("pageTitle", "学生成绩详情");
             request.getRequestDispatcher("/WEB-INF/views/teacher/student-detail.jsp").forward(request, response);
-        } catch (ServiceException | SQLException ex) {
+        } catch (ServiceException ex) {
             forwardError(request, response, 500, "学生成绩加载失败", ex.getMessage());
         }
     }

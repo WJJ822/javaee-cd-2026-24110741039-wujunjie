@@ -1,11 +1,11 @@
 package com.classscore.servlet;
 
-import com.classscore.dao.StudentDao;
 import com.classscore.model.Student;
 import com.classscore.model.StudentSummary;
 import com.classscore.model.User;
 import com.classscore.service.ScoreService;
 import com.classscore.service.ServiceException;
+import com.classscore.service.StudentService;
 import com.classscore.service.StatsService;
 import com.classscore.util.WebUtil;
 
@@ -14,7 +14,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.Map;
 
 /**
@@ -25,7 +24,7 @@ public class StudentHomeServlet extends BaseServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private final StudentDao studentDao = new StudentDao();
+    private final StudentService studentService = new StudentService();
     private final StatsService statsService = new StatsService();
     private final ScoreService scoreService = new ScoreService();
 
@@ -38,7 +37,7 @@ public class StudentHomeServlet extends BaseServlet {
             return;
         }
         try {
-            Student student = studentDao.findById(user.getRefId());
+            Student student = studentService.findById(user.getRefId());
             if (student == null) {
                 forwardError(request, response, 404, "学生信息不存在", "请联系任课教师核对账号");
                 return;
@@ -50,14 +49,14 @@ public class StudentHomeServlet extends BaseServlet {
             request.setAttribute("scores", scoreService.listStudentScores(student.getId()));
             request.setAttribute("classAverages", classAverages);
             request.setAttribute("classAverage", statsService.classAverage(student.getClassName()));
-            request.setAttribute("classSize", studentDao.listByClass(student.getClassName()).size());
+            request.setAttribute("classSize", studentService.listByClass(student.getClassName()).size());
             int hour = java.time.LocalTime.now().getHour();
             request.setAttribute("greeting", hour < 11 ? "早上好" : (hour < 14 ? "中午好" : (hour < 18 ? "下午好" : "晚上好")));
             request.setAttribute("todayLabel", new java.text.SimpleDateFormat(
                     "M月d日 EEEE", java.util.Locale.CHINA).format(new java.util.Date()));
             request.setAttribute("pageTitle", "我的成绩");
             request.getRequestDispatcher("/WEB-INF/views/student/home.jsp").forward(request, response);
-        } catch (ServiceException | SQLException ex) {
+        } catch (ServiceException ex) {
             forwardError(request, response, 500, "个人成绩加载失败", ex.getMessage());
         }
     }

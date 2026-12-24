@@ -1,8 +1,8 @@
 package com.classscore.servlet.teacher;
 
-import com.classscore.dao.StudentDao;
 import com.classscore.model.Student;
 import com.classscore.service.ServiceException;
+import com.classscore.service.StudentService;
 import com.classscore.service.StatsService;
 import com.classscore.servlet.BaseServlet;
 import com.classscore.util.PasswordUtil;
@@ -13,7 +13,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.regex.Pattern;
 
 /**
@@ -25,7 +24,7 @@ public class StudentManageServlet extends BaseServlet {
     private static final long serialVersionUID = 1L;
     private static final Pattern STUDENT_NO = Pattern.compile("^[A-Za-z0-9]{4,30}$");
 
-    private final StudentDao studentDao = new StudentDao();
+    private final StudentService studentService = new StudentService();
     private final StatsService statsService = new StatsService();
 
     @Override
@@ -36,11 +35,11 @@ public class StudentManageServlet extends BaseServlet {
             String className = WebUtil.blankToNull(request.getParameter("class"));
             request.setAttribute("keyword", keyword);
             request.setAttribute("selectedClass", className == null ? "all" : className);
-            request.setAttribute("classes", studentDao.listClasses());
+            request.setAttribute("classes", studentService.listClasses());
             request.setAttribute("students", statsService.summaries(keyword, className));
             request.setAttribute("pageTitle", "学生管理");
             request.getRequestDispatcher("/WEB-INF/views/teacher/students.jsp").forward(request, response);
-        } catch (SQLException ex) {
+        } catch (ServiceException ex) {
             forwardError(request, response, 500, "学生列表加载失败", ex.getMessage());
         }
     }
@@ -59,8 +58,6 @@ public class StudentManageServlet extends BaseServlet {
             }
         } catch (ServiceException ex) {
             WebUtil.flash(request.getSession(), "error", ex.getMessage());
-        } catch (SQLException ex) {
-            WebUtil.flash(request.getSession(), "error", "数据库操作失败：" + ex.getMessage());
         }
         String keyword = request.getParameter("keyword");
         String className = request.getParameter("class");
@@ -76,7 +73,7 @@ public class StudentManageServlet extends BaseServlet {
         redirect(request, response, target);
     }
 
-    private void addStudent(HttpServletRequest request) throws SQLException {
+    private void addStudent(HttpServletRequest request) {
         String no = WebUtil.blankToNull(request.getParameter("studentNo"));
         String name = WebUtil.blankToNull(request.getParameter("name"));
         String className = WebUtil.blankToNull(request.getParameter("className"));
@@ -93,7 +90,7 @@ public class StudentManageServlet extends BaseServlet {
         if (gender == null || !("男".equals(gender) || "女".equals(gender) || "未填写".equals(gender))) {
             gender = "未填写";
         }
-        if (studentDao.existsByNo(no)) {
+        if (studentService.existsByNo(no)) {
             throw new ServiceException("学号 " + no + " 已存在");
         }
         Student student = new Student();
@@ -101,21 +98,21 @@ public class StudentManageServlet extends BaseServlet {
         student.setName(name);
         student.setClassName(className);
         student.setGender(gender);
-        studentDao.insert(student, no, PasswordUtil.hash("123456"));
+        studentService.insert(student, no, PasswordUtil.hash("123456"));
         WebUtil.flash(request.getSession(), "success",
                 "已添加学生「" + name + "」，初始密码 123456");
     }
 
-    private void deleteStudent(HttpServletRequest request) throws SQLException {
+    private void deleteStudent(HttpServletRequest request) {
         Integer id = WebUtil.intOrNull(request.getParameter("id"));
         if (id == null) {
             throw new ServiceException("学生编号无效");
         }
-        Student student = studentDao.findById(id);
+        Student student = studentService.findById(id);
         if (student == null) {
             throw new ServiceException("学生不存在或已被删除");
         }
-        studentDao.delete(id);
+        studentService.delete(id);
         WebUtil.flash(request.getSession(), "success", "已删除学生「" + student.getName() + "」");
     }
 }

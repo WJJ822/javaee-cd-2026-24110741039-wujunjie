@@ -2,6 +2,7 @@ package com.classscore.servlet.teacher;
 
 import com.classscore.model.Overview;
 import com.classscore.service.ServiceException;
+import com.classscore.service.StudentService;
 import com.classscore.service.StatsService;
 import com.classscore.servlet.BaseServlet;
 import com.classscore.util.WebUtil;
@@ -21,13 +22,14 @@ public class StatsServlet extends BaseServlet {
     private static final long serialVersionUID = 1L;
 
     private final StatsService statsService = new StatsService();
+    private final StudentService studentService = new StudentService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         try {
             java.util.List<String> classes = new java.util.ArrayList<>();
-            classes.addAll(new com.classscore.dao.StudentDao().listClasses());
+            classes.addAll(studentService.listClasses());
             String selectedClass = WebUtil.blankToNull(request.getParameter("class"));
             if (selectedClass == null || (!"all".equals(selectedClass) && !classes.contains(selectedClass))) {
                 selectedClass = "all";
@@ -44,7 +46,7 @@ public class StatsServlet extends BaseServlet {
             request.setAttribute("topStudents", statsService.topStudents(filter, 8));
             request.setAttribute("pageTitle", "统计分析");
             request.getRequestDispatcher("/WEB-INF/views/teacher/stats.jsp").forward(request, response);
-        } catch (ServiceException | java.sql.SQLException ex) {
+        } catch (ServiceException ex) {
             forwardError(request, response, 500, "统计分析加载失败", ex.getMessage());
         }
     }
