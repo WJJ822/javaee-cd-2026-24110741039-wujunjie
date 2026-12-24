@@ -133,6 +133,19 @@
 | 采纳与修改 | 由本人答辩前再核对个人信息（学号/姓名/题目编号）与口头表达。 |
 | 对应 commit | `55e4af7`、`6f34dd3`、`4b91a14`（docs/考核 与答辩 PPT） |
 
+### AI-20261224-06 按教师评审反馈做文档/代码一致性整改
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-24（下午） |
+| 工具 | DeepSeek Harness |
+| 目的 | 按教师反馈整改：需求 3.1 未列全、架构表缺类/包名、数据库缺 `student_score` 表说明、README 占位与旧 URL、AI_LOG 缺 commit、接口清单未与代码同步、无 H2 控制台 |
+| 提示要点 | “这是老师给的建议，根据建议再改一下我的项目” |
+| 产出摘要 | ① 需求 3.1 细化为 教师端 T-1~T-6 + 学生端 S-1~S-3，需求追踪矩阵扩为 26 条 FR × Servlet × Service；② 架构补 38 个类全限定名、分层依赖核对、重画架构图（含 ScoreExportServlet/StudentService/AuthFilter/H2 控制台）；③ 数据库复核：schema 只有 5 表，**没有 `student_score` 表**（已在 §3 注明误报），补 seed_demo.sql 逐表对照；④ README 填吴俊杰 / 24110741039、新仓库 URL、快速开始与 H2 控制台；⑤ 接口清单补 `POST /logout`（13→14 条）并附 10 URL 的 doGet/doPost 对照；⑥ AI_LOG 9 条各加对应 commit，补初版阶段范围说明；⑦ 新增 `AuthFilter` 保护的 H2 Web 控制台（本机教师）；⑧ 新增 `tests/consistency_check.py` 与 `tests/db_consistency_check.sql`（各 14 项），HTTP 冒烟 26→30。 |
+| 逐条核实 | `Select-String`：Servlet 层 `com.classscore.dao` 引用 0（BUG-003 已在 `88f3822` 修复）；项目中没有 `com.example.*` 包，真实包名 `com.classscore.servlet`；`StudentService` 已存在且无 `TeacherDao`，不造不必要的 `TeacherService`。 |
+| 采纳与修改 | 采纳；build 38 class，Core 33/33，HTTP 30/30，consistency 14/14，DB 一致性 SQL 14/14 全部通过。 |
+| 对应 commit | `5b00713`（需求）、`0476015`（架构）、`19afa53`（数据库）、`9f4afe7`（接口）、`47666db`（README）、`8897cd0`（AI_LOG）、`fd64f59`（H2 控制台）、`1164a04`（测试脚本）、`14f81a6`（测试文档）、`f141494`（考核材料）、`6f1508e`（其余文档计数） |
+
 ## 未采纳的 AI 建议 / 本人修改（如实记录）
 
 | 建议 | 处理 | 原因 |
@@ -152,3 +165,4 @@
 | 2026-12-01 | `b9a757363` chore: 添加部署工件 DEPLOY.md / Dockerfile / docker-compose.yml；`444a3195f` docs: 添加 JavaEE 实验一至实验八报告（8 份） |
 | 2026-12-21 | 学生端高亮修复（app.js）、缓存版本参数、项目说明书 |
 | 2026-12-24 | 本次：docs 补齐、tests、db、CSV 导出、StudentService、答辩材料 |
+| 2026-12-24 下午 | 教师反馈整改：11 个主题提交在 `docs-fix` 分支，随后合并 main；哈希见 AI-20261224-06 |
