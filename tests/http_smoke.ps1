@@ -107,6 +107,18 @@ $r = Login "teacher" "123456" "student" "$tmp\bad.cookie"
 $badLogin = Get-Content "$tmp\login.html" -Raw -Encoding UTF8
 Check "H-23" "角色不匹配被拒绝并提示切换入口" ($r -match '^200 ' -and $badLogin -match '登录身份与账号不匹配')
 
+# ---------- 8 H2 Web 控制台（仅本机教师） ----------
+$code = & curl.exe -sS -o "$tmp\h2_unauth.html" -w "%{http_code}" "$Base/h2-console/"
+Check "H-24" "未登录访问 H2 控制台 -> 302" ($code -eq "302")
+$code = & curl.exe -sS -b "$tmp\student.cookie" -o "$tmp\h2_student.html" -w "%{http_code}" "$Base/h2-console/"
+Check "H-25" "学生访问 H2 控制台 -> 403" ($code -eq "403" -and (Get-Content "$tmp\h2_student.html" -Raw -Encoding UTF8) -match 'H2 控制台仅限本机教师账号使用')
+$code = & curl.exe -sS -b "$tmp\teacher.cookie" -o "$tmp\h2_teacher.html" -w "%{http_code}" "$Base/h2-console/"
+$h2html = Get-Content "$tmp\h2_teacher.html" -Raw -Encoding UTF8
+Check "H-26" "教师访问 H2 控制台 -> 200（H2 Console）" ($code -eq "200" -and $h2html -match 'H2 Console')
+$sid = [regex]::Match($h2html, "login\.jsp\?jsessionid=([a-f0-9]+)").Groups[1].Value
+$code = & curl.exe -sS -b "$tmp\teacher.cookie" -o "$tmp\h2_loginform.html" -w "%{http_code}" "$Base/h2-console/login.jsp?jsessionid=$sid"
+Check "H-27" "H2 控制台登录页可打开（含 JDBC URL 表单）" ($code -eq "200" -and (Get-Content "$tmp\h2_loginform.html" -Raw -Encoding UTF8) -match 'name="url"')
+
 Write-Output ""
 Write-Output ("HTTP SMOKE RESULT pass=$($script:pass) fail=$($script:fail) total=$($script:pass + $script:fail)")
 if ($script:fail -eq 0) { exit 0 } else { exit 1 }
