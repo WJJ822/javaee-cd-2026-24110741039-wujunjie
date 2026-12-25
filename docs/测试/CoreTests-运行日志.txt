@@ -34,5 +34,5 @@ PASS T-31 Top5 排行返回 5 条 (expected=5, actual=5)
 PASS T-32 本班课程均分覆盖 4 门课程 (expected=4, actual=4)
 PASS T-33 班级平均分在 0..100
 RESULT pass=33 fail=0 total=33
-[stderr] 12月 24, 2026 1:52:24 下午 com.classscore.util.Database seedIfNeeded 信息: 已写入演示班级、学生、课程与成绩数据 12月 24, 2026 1:52:24 下午 com.classscore.util.Database initialize 信息: 班级成绩数据库已就绪：D:\javaproject\ClassScoreManager\tests\.tmp\data
+[stderr] 12月 25, 2026 6:35:27 下午 com.classscore.util.Database seedIfNeeded 信息: 已写入演示班级、学生、课程与成绩数据 12月 25, 2026 6:35:27 下午 com.classscore.util.Database initialize 信息: 班级成绩数据库已就绪：D:\javaproject\ClassScoreManager\tests\.tmp\data
 ALL TESTS PASSED

@@ -10,7 +10,7 @@ PASS README 已填学号 24110741039 / 姓名 吴俊杰
 PASS README 仓库 URL 已指向新仓库
 PASS README 不再把旧仓库 URL 当作当前仓库
 PASS README 快速开始包含 H2 控制台入口说明
-PASS Java 源文件数为 38 | 实际 38
-PASS 架构设计说明书包含 38 个 .java 的全量类清单
+PASS Java 源文件数为 39 | 实际 39
+PASS 架构设计说明书包含 39 个 .java 的全量类清单
 
 CONSISTENCY RESULT pass=14 fail=0 total=14
