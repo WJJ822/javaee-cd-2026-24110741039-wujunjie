@@ -7,6 +7,8 @@
 > 教师账号：`teacher / 123456`  
 > 学生账号：`20240101 / 123456`（其余学生用学号登录，密码同为 `123456`）
 
+> **名称约定**：系统正式名称统一为 **GradeFlow 班级学生成绩管理系统**；`ClassScoreManager` 是工程/项目目录名，`classscore` 是 Web Context 与 Java 根包前缀。本文档中的 GradeFlow 均指本系统。
+
 ![登录页](docs/screenshots/01-login.png)
 
 ---
@@ -21,14 +23,15 @@
 | 需求规格说明书（边界、角色、用例图/用例描述、FR/NFR/BR、验收标准、追踪矩阵） | [docs/需求/需求规格说明书.md](docs/需求/需求规格说明书.md) |
 | 架构设计说明书（分层图、模块职责、关键流程、扩展性、非功能） | [docs/设计/架构设计说明书.md](docs/设计/架构设计说明书.md) |
 | 数据库设计说明书（E-R 图、5 张表字典、约束索引、事务） | [docs/设计/数据库设计说明书.md](docs/设计/数据库设计说明书.md) |
-| 接口清单（14 个“方法+路径”接口 / 10 个 Servlet 路径，含参数、返回、错误码、同步核对） | [docs/设计/接口清单.md](docs/设计/接口清单.md) |
+| 接口清单（14 个“方法+路径”HTTP 接口 / 10 个 Servlet URL + 23 个内部 Service 方法，含参数、返回、错误码、同步核对） | [docs/设计/接口清单.md](docs/设计/接口清单.md) |
 | 架构决策记录 ADR（9 篇，含备选方案与代价） | [docs/设计/ADR.md](docs/设计/ADR.md) |
 | 测试用例集 / 测试报告 / 缺陷登记与回归记录 | [测试用例集](docs/测试/测试用例集.md) · [测试报告](docs/测试/测试报告.md) · [缺陷登记](docs/测试/缺陷登记与回归记录.md) |
 | 建库脚本与演示数据（H2 一键） | [db/schema.sql](db/schema.sql) · [db/seed_demo.sql](db/seed_demo.sql) · [db/README.md](db/README.md) |
 | AI 协作记录 | [AI_LOG.md](AI_LOG.md) |
 | 部署说明 | [docs/部署说明.md](docs/部署说明.md) |
 | 工程总结报告 / 自评对照表 / 答辩答问 / 演示脚本 / 资料清单 | [docs/考核/](docs/考核/) |
-| 答辩 PPT | `docs/考核/答辩PPT.pptx`（桌面另有副本） |
+| 教师反馈复核记录（第二轮，逐条证据） | [docs/考核/教师反馈复核记录-第二轮.md](docs/考核/教师反馈复核记录-第二轮.md) |
+| 答辩 PPT | `docs/考核/答辩PPT.pptx`（16 页深色版）· `docs/考核/答辩PPT_简版.pptx`（13 页白底简版，含 pdf） |
 | 项目说明书（25 页） | `docs/ClassScoreManager 项目说明书.docx` / `.pdf` |
 
 **AI 工具使用声明**：本项目使用 DeepSeek Harness（DeepSeek V4.1）AI 编程助手辅助代码阅读/修改、测试脚本与文档编写；所有内容经本人审阅并在本机运行验证后采纳。逐条记录与未采纳建议见 [AI_LOG.md](AI_LOG.md)（含早期缺失的如实说明）。
@@ -38,6 +41,8 @@
 **测试**：`pwsh -File .\tests\run_tests.ps1`（33 条核心断言）、`pwsh -File .\tests\http_smoke.ps1`（30 条 HTTP 冒烟，含 H2 控制台权限 4 条，需已启动 Tomcat）。本次结果：**Core 33/33、HTTP 30/30 全部 PASS**，另有 `tests/consistency_check.py`（14 条接口/分层一致性静态检查）与 `tests/run_db_consistency.ps1`（14 条 DB 一致性 SQL，对照页面数字：16 学生 / 128 成绩 / 均分 75.578125）。原始日志在 `docs/测试/`。
 
 **本次（2026-12-24）代码优化**：① 新增教师端 CSV 导出 `/teacher/scores/export`（`ScoreExportServlet` + 录入页“导出 CSV”）；② 新增 `StudentService`，5 个 Servlet 不再直接访问 DAO（消除跨层调用）。
+
+**2026-12-25 复评补强**：新增 `ScoreValidationException`（成绩输入校验异常）；需求新增 Servlet→FR 功能编号反查表；接口清单补 23 个内部 Service 方法（含 StudentService）；统一系统名称（GradeFlow）；数据库复核仍只有 `score`、没有 `student_score`。
 
 ---
 
