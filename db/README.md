@@ -2,6 +2,8 @@
 
 本目录满足课程设计对「`db/`：建库脚本与初始化数据脚本，能否一键建库并跑通」的要求。
 
+> **表名说明**：`schema.sql` 只创建 5 张表 `teacher / course / student / score / app_user`，**没有 `student_score` 表**；成绩表是 `score`。`tests/db_consistency_check.sql` 的 C01 会验证这一点。
+
 | 文件 | 作用 |
 |---|---|
 | `schema.sql` | 5 张表 `teacher / course / student / score / app_user` 的 DDL 与 3 个索引（H2 2.2.224，`MODE=MySQL`）；**先 DROP 再 CREATE**，只用于空库/演示库初始化 |
