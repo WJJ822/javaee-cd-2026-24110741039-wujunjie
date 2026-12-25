@@ -10,7 +10,7 @@
 ## 一键顺序（在项目根目录）
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1       # BUILD SUCCESS：38 class
+powershell -ExecutionPolicy Bypass -File .\build.ps1       # BUILD SUCCESS：39 class
 powershell -ExecutionPolicy Bypass -File .\tests\run_tests.ps1      # 33/33 PASS
 powershell -ExecutionPolicy Bypass -File .\deploy.ps1       # 8080 部署就绪
 powershell -ExecutionPolicy Bypass -File .\tests\http_smoke.ps1     # 30/30 PASS
@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File .\tests\run_db_consistency.ps1   # 14/1
 
 ## 最近一次结果（2026-12-24，教师反馈整改后）
 
-- `build.ps1`：BUILD SUCCESS，38 个 class
+- `build.ps1`：BUILD SUCCESS，39 个 class
 - `CoreTests`：`RESULT pass=33 fail=0 total=33`
 - `http_smoke.ps1`：`HTTP SMOKE RESULT pass=30 fail=0 total=30`（新增 H-24~H-27 H2 控制台权限）
 - `consistency_check.py`：`CONSISTENCY RESULT pass=14 fail=0 total=14`

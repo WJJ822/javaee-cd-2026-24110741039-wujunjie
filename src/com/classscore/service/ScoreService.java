@@ -59,19 +59,19 @@ public class ScoreService {
     public int saveBatch(int teacherId, String className, int courseId, String examName,
                          Map<String, String> rawScores) {
         if (WebUtil.blankToNull(className) == null) {
-            throw new ServiceException("请选择班级");
+            throw new ScoreValidationException("请选择班级");
         }
         if (WebUtil.blankToNull(examName) == null) {
-            throw new ServiceException("请选择考试");
+            throw new ScoreValidationException("请选择考试");
         }
         try {
             Course course = courseDao.findById(courseId);
             if (course == null) {
-                throw new ServiceException("课程不存在");
+                throw new ScoreValidationException("课程不存在");
             }
             List<Student> students = studentDao.listByClass(className);
             if (students.isEmpty()) {
-                throw new ServiceException("该班级暂无学生");
+                throw new ScoreValidationException("该班级暂无学生");
             }
             Map<Integer, Double> values = new LinkedHashMap<>();
             for (Student student : students) {
@@ -88,15 +88,15 @@ public class ScoreService {
                 try {
                     score = Double.parseDouble(trimmed);
                 } catch (NumberFormatException ex) {
-                    throw new ServiceException("「" + student.getName() + "」的分数格式不正确");
+                    throw new ScoreValidationException("「" + student.getName() + "」的分数格式不正确");
                 }
                 if (score < 0 || score > 100) {
-                    throw new ServiceException("「" + student.getName() + "」的分数必须在 0 到 100 之间");
+                    throw new ScoreValidationException("「" + student.getName() + "」的分数必须在 0 到 100 之间");
                 }
                 values.put(student.getId(), Math.round(score * 10.0) / 10.0);
             }
             if (values.isEmpty()) {
-                throw new ServiceException("没有可保存的成绩");
+                throw new ScoreValidationException("没有可保存的成绩");
             }
             int affected = scoreDao.saveBatch(teacherId, courseId, examName, values);
             return Math.max(affected, values.size());

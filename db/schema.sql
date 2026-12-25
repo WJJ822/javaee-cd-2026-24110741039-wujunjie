@@ -6,6 +6,8 @@
 --       执行方式：java -cp h2-2.2.224.jar org.h2.tools.RunScript -url
 --                 "jdbc:h2:file:../data/classscore;MODE=MySQL;DATABASE_TO_LOWER=TRUE" -user sa -script schema.sql
 -- =====================================================================
+-- 表清单：teacher / course / student / score / app_user，共 5 张。
+-- 注意：本系统**没有 student_score 表**；成绩表名就是 score（student_id / course_id / exam_name / score ...）。
 
 DROP TABLE IF EXISTS score;
 DROP TABLE IF EXISTS app_user;

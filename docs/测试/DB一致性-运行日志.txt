@@ -1,28 +1,28 @@
 ﻿check_item               | status | actual | expected
 C01_student_score_absent | OK     | 0      | 0
-(1 row, 17 ms)
+(1 row, 22 ms)
 check_item        | status | actual | expected
 C02_teacher_rows  | OK     | 2      | 2
 C03_course_rows   | OK     | 4      | 4
 C04_student_rows  | OK     | 16     | 16
 C05_app_user_rows | OK     | 18     | 18
 C07_score_rows    | OK     | 128    | 128
-(5 rows, 1 ms)
+(5 rows, 2 ms)
 check_item      | status | actual | expected
 C06_role_counts | OK     | 2|16   | 2|16
 (1 row, 1 ms)
 check_item       | status | actual         | expected
 C08_distribution | OK     | 11|28|40|36|13 | 11|28|40|36|13
-(1 row, 4 ms)
+(1 row, 6 ms)
 check_item        | status | actual              | expected
 C09_overall_stats | OK     | 75.578125|117|13|11 | 75.578125|117|13|11
 (1 row, 2 ms)
 check_item               | status | actual | expected
 C10_duplicate_score_keys | OK     | 0      | 0
-(1 row, 4 ms)
+(1 row, 5 ms)
 check_item        | status | actual | expected
 C11_orphan_scores | OK     | 0      | 0
-(1 row, 2 ms)
+(1 row, 4 ms)
 check_item          | status | actual | expected
 C12_orphan_accounts | OK     | 0      | 0
 (1 row, 1 ms)
@@ -31,6 +31,6 @@ C13_sample_score_57 | OK     | 1      | 1
 (1 row, 0 ms)
 check_item           | status | actual | expected
 C14_valid_teacher_fk | OK     | 0      | 0
-(1 row, 1 ms)
+(1 row, 2 ms)
 
 DB CONSISTENCY RESULT pass=14 fail=0 total=14

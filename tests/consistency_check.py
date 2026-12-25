@@ -8,7 +8,7 @@
 3. Servlet 源码中不允许 import / 使用 com.classscore.dao.*（分层违规）；
 4. Service 源码中不允许 import com.classscore.servlet.*（反向依赖）；
 5. README 中的仓库地址、学号姓名占位符检查；
-6. Java 源文件数（38）与架构文档中的“38 个 .java”一致。
+6. Java 源文件数（39）与架构文档中的“39 个 .java”一致。
 
 运行：python tests/consistency_check.py   （在项目根目录）
 """
@@ -112,8 +112,8 @@ check("h2-console" in readme, "README 快速开始包含 H2 控制台入口说�
 
 # ---------------------------------------------------------------- 5. counts
 java_files = list((ROOT / "src").rglob("*.java"))
-check(len(java_files) == 38, "Java 源文件数为 38", "实际 %d" % len(java_files))
-check("38 个 .java" in read(DOC_ARCH), "架构设计说明书包含 38 个 .java 的全量类清单")
+check(len(java_files) == 39, "Java 源文件数为 39", "实际 %d" % len(java_files))
+check("39 个 .java" in read(DOC_ARCH), "架构设计说明书包含 39 个 .java 的全量类清单")
 
 print("")
 print("CONSISTENCY RESULT pass=%d fail=%d total=%d" % (passed, failed, passed + failed))
