@@ -146,6 +146,19 @@
 | 采纳与修改 | 采纳；build 38 class，Core 33/33，HTTP 30/30，consistency 14/14，DB 一致性 SQL 14/14 全部通过。 |
 | 对应 commit | `5b00713`（需求）、`0476015`（架构）、`19afa53`（数据库）、`9f4afe7`（接口）、`47666db`（README）、`8897cd0`（AI_LOG）、`fd64f59`（H2 控制台）、`1164a04`（测试脚本）、`14f81a6`（测试文档）、`f141494`（考核材料）、`6f1508e`（其余文档计数） |
 
+### AI-20261225-01 第二轮教师反馈复核与 v1.2 补强
+
+| 项 | 内容 |
+|---|---|
+| 时间 | 2026-12-25 |
+| 工具 | DeepSeek Harness |
+| 目的 | 按第二轮反馈再核对并补强：需求 3.1/追踪矩阵、接口清单与 Service 内部接口、数据库 student_score 疑点、README 名称与占位、AI_LOG hash、Servlet→DAO、异常处理、提交粒度、DB 一致性 |
+| 提示要点 | “把我的项目按照这个建议来改”（第二轮反馈与第一轮部分重复） |
+| 产出摘要 | ① 需求增 §10.1 **Servlet→FR 功能编号反查表**（覆盖 10 个 Servlet + Filter/Listener/JS）；② 接口清单增 §10 **内部 Service 方法清单**：4 个 Service / 23 个 public 方法（StudentService 6 个）与调用方 Servlet；③ 新增 `ScoreValidationException extends ServiceException`，`ScoreService.saveBatch` 7 处输入校验改抛；④ 架构全量类清单 38→39、异常分层说明；⑤ 全库移除 7 处 `（ClassScoreManager）`，README 加“名称约定”（GradeFlow=系统名、ClassScoreManager=工程名）；⑥ `db/schema.sql`、db/README 再次写明只有 5 张表、**没有 student_score**；⑦ 新增 `docs/考核/教师反馈复核记录-第二轮.md`；⑧ 重跑 build 39 class、Core 33/33、HTTP 30/30、consistency 14/14、DB 14/14。 |
+| 逐条核实 | 3.1 与 README 在 v1.1 已对齐；`student_score` 在 schema/seed/Database 三处 0 命中；Servlet import `com.classscore.dao` = 0、`SQLException` = 0；`TeacherService` 不新增（无 TeacherDao、无调用方，避免死代码）。 |
+| 采纳与修改 | 采纳并如实记录；与现状不符的反馈证据写入复核记录，不造假表、不造假历史。 |
+| 对应 commit | `7b4553e`（需求）、`b42cd12`（接口）、`b26cc40`（架构）、`d6d0122`（数据库）、`43be7dd`（README）、`7aa389f`（异常类）、`f7cb525`（测试）、`1b6db26`（考核复核记录） |
+
 ## 未采纳的 AI 建议 / 本人修改（如实记录）
 
 | 建议 | 处理 | 原因 |
